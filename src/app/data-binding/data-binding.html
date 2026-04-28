@@ -1,0 +1,84 @@
+<div class="container">
+    <h1>{{title}}</h1>
+
+    <!-- Interpolation Example -->
+    <div class="example">
+        <h2>Interpolation</h2>
+        <p><strong>Use:</strong> Dispplay data from component to template</p>
+        <p><strong>Direction:</strong> Component -> template (one-way)</p>
+
+        <div class="demo">
+            <p>Course: {{courseName}}</p>
+            <p>Expected Student: {{studentCount}}</p>
+        </div>
+    </div>
+
+
+    <!-- Property Binding Example -->
+    <div class="example">
+        <h2>Property binding</h2>
+        <p><strong>Use:</strong> Set HTML Property/element dynamically</p>
+        <p><strong>Direction:</strong> Component -> template (one-way)</p>
+
+        <div class="demo">
+            <button [disabled]="isButtonDisabled"> {{buttonText}}</button>
+            <input [placeholder]="inputPlaceholder" type="text">
+        </div>
+    </div>
+
+    <!-- DISPLAY IMAGES -->
+    <div class="demo">
+        <!-- <img src="./assets/butterfly.jpeg" alt="a man"> -->
+
+        <img [src]="imagePath" [alt]="imageAlt">
+
+        <img [src]="imageUrl" [alt]="imageAlt">
+    </div>
+
+    <!-- EVENT BINDING -->
+    <div class="example">
+
+        <h2>Event binding</h2>
+        <p><strong>Use:</strong> Responde to user actions</p>
+        <p><strong>Direction:</strong> Template -> Component (one-way)</p>
+
+        <div class="demo">
+            <button (click)="handleClick()">Click Me</button>
+            <p>Status: {{clickStaus}}</p>
+        </div>
+    </div>
+
+    <!-- TWO WAY DATA BINDING -->
+    <div class="example">
+
+        <h2>Two Way Data binding</h2>
+        <p><strong>Use:</strong> Sync template with component data</p>
+        <p><strong>Direction:</strong> Component -> Template -> Component (two-way)</p>
+
+        <div class="demo">
+            <input type="text" placeholder="Enter username" [(ngModel)]="username">
+            <p> Hello: {{username || 'Guest'}}</p>
+
+            <input type="email" placeholder="Enter Email" [(ngModel)]="userEmail">
+            <p>Your Email is: {{userEmail}}</p>
+
+        </div>
+    </div>
+
+
+
+    <!-- SIMPLE COUNNTER -->
+    <div class="example counter">
+        <h2>Simple Counter</h2>
+
+        <div class="demo">
+            <h3>Count: {{counter}}</h3>
+
+            <button (click)="increment()" class="increment">Increment</button>
+            <button (click)="decrement()" class="decrement">Decrement</button>
+            <button (click)="resetCounter()" class="reset">Reset</button>
+
+        </div>
+    </div>
+
+</div>
